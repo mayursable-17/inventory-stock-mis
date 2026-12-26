@@ -1,0 +1,6 @@
+data/
+*.zip
+*.db
+*.db-journal
+exports/report.csv
+~$*
