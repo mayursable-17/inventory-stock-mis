@@ -1,11 +1,21 @@
-Description,Size,units_sold
-Smirnoff 80 Proof,50mL,334939
-Yukon Jack,50mL,253371
-Dr McGillicuddy's Mentholmnt,50mL,241963
-Smirnoff Raspberry Vodka,50mL,225741
-Kendall Jackson Chard Vt RSV,750mL,214238
-Capt Morgan Spiced Rum,1.75L,200412
-Absolut 80 Proof,1.75L,187140
-Skyy Vodka,50mL,162879
-Tito's Handmade Vodka,1.75L,160247
-Smirnoff Traveler,1.75L,148265
+Product,Description,Size,category,units_sold,sales_dollars,avg_price
+Smirnoff 80 Proof (50mL),Smirnoff 80 Proof,50mL,Spirits,334939,331589.61,0.99
+Yukon Jack (50mL),Yukon Jack,50mL,Spirits,253371,250837.29,0.99
+Dr McGillicuddy's Mentholmnt (50mL),Dr McGillicuddy's Mentholmnt,50mL,Spirits,241963,239543.37,0.99
+Smirnoff Raspberry Vodka (50mL),Smirnoff Raspberry Vodka,50mL,Spirits,225741,223483.59,0.99
+Kendall Jackson Chard Vt RSV (750mL),Kendall Jackson Chard Vt RSV,750mL,Wine,214238,2326007.78,10.86
+Capt Morgan Spiced Rum (1.75L),Capt Morgan Spiced Rum,1.75L,Spirits,200412,4475972.88,22.33
+Absolut 80 Proof (1.75L),Absolut 80 Proof,1.75L,Spirits,187140,4538120.6,24.25
+Skyy Vodka (50mL),Skyy Vodka,50mL,Spirits,162879,161250.21,0.99
+Tito's Handmade Vodka (1.75L),Tito's Handmade Vodka,1.75L,Spirits,160247,4819073.49,30.07
+Smirnoff Traveler (1.75L),Smirnoff Traveler,1.75L,Spirits,148265,2592041.35,17.48
+Smirnoff Green Apple Vodka (50mL),Smirnoff Green Apple Vodka,50mL,Spirits,142637,141210.63,0.99
+Jack Daniels No 7 Black (1.75L),Jack Daniels No 7 Black,1.75L,Spirits,142049,5101919.51,35.92
+Grey Goose Vodka (750mL),Grey Goose Vodka,750mL,Spirits,141860,3383912.4,23.85
+Smirnoff Blueberry Vodka (50mL),Smirnoff Blueberry Vodka,50mL,Spirits,138962,137572.38,0.99
+Ketel One Vodka (1.75L),Ketel One Vodka,1.75L,Spirits,135838,4223107.62,31.09
+Rumpleminze (50mL),Rumpleminze,50mL,Spirits,130060,258819.4,1.99
+Smirnoff Vanilla Vodka (50mL),Smirnoff Vanilla Vodka,50mL,Spirits,116244,115081.56,0.99
+Finlandia Vodka (50mL),Finlandia Vodka,50mL,Spirits,116112,114950.88,0.99
+Smirnoff Orange Vodka (50mL),Smirnoff Orange Vodka,50mL,Spirits,110332,109228.68,0.99
+Jim Beam (1.75L),Jim Beam,1.75L,Spirits,107061,2435393.39,22.75

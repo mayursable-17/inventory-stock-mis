@@ -1,0 +1,6 @@
+status,items,pct_items,units_in_stock,pct_units,closing_retail_value,pct_value,sales_dollars,reorder_units_needed
+Slow moving,103809,37.56,2415343,49.44,42378362.5,53.17,71532374.65,0
+OK,97479,35.27,2270845,46.48,32589523.48,40.89,297958002.04,0
+Reorder,66264,23.97,121707,2.49,1278471.95,1.6,82572575.33,210784
+No sales,5788,2.09,77881,1.59,3458493.2,4.34,0.0,0
+Inactive,3049,1.1,0,0.0,0.0,0.0,0.0,0

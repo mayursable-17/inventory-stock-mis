@@ -1,4 +1,6 @@
 -- Build one row per item showing how its stock moved in 2016
+DROP TABLE IF EXISTS stock_summary;
+
 CREATE TABLE stock_summary AS
 SELECT
   InventoryId,

@@ -1,0 +1,187 @@
+// ============================================================================
+// Inventory & Stock MIS (2016) — Upgraded DAX Measures Library
+// Paste into a dedicated "_Measures" table in Power BI Desktop or Service.
+// Assumes tables loaded from exports/:
+//   report, store_summary, monthly_trend, top_products, vendor_summary, category_abc
+// ============================================================================
+
+// --- 1. Core Volume & Value KPIs ---
+Total Items = COUNTROWS(report)
+
+Active Items =
+CALCULATE(
+    COUNTROWS(report),
+    report[status] <> "Inactive"
+)
+
+Closing Units = SUM(report[closing])
+
+Sold Units = SUM(report[sold])
+
+Bought Units = SUM(report[bought])
+
+Opening Units = SUM(report[opening])
+
+Variance Units = SUM(report[variance])
+
+Closing Retail Value = SUM(report[closing_retail_value])
+
+Estimated Closing Cost = SUM(report[est_closing_cost])
+
+Sales Dollars = SUM(report[sales_dollars])
+
+Purchase Dollars = SUM(report[purchase_dollars])
+
+Reorder Qty Needed = SUM(report[reorder_qty])
+
+// --- 2. Status Breakdown Counts ---
+OK Items =
+CALCULATE(COUNTROWS(report), report[status] = "OK")
+
+Reorder Items =
+CALCULATE(COUNTROWS(report), report[status] = "Reorder")
+
+Stocked Out Items =
+CALCULATE(
+    COUNTROWS(report),
+    report[status] = "Reorder",
+    report[closing] = 0
+)
+
+Slow Moving Items =
+CALCULATE(COUNTROWS(report), report[status] = "Slow moving")
+
+No Sales Items =
+CALCULATE(COUNTROWS(report), report[status] = "No sales")
+
+Inactive Items =
+CALCULATE(COUNTROWS(report), report[status] = "Inactive")
+
+// --- 3. Capital Tied Up & Risk Ratios ---
+Slow & Dead Units =
+CALCULATE(
+    SUM(report[closing]),
+    report[status] IN { "Slow moving", "No sales" }
+)
+
+Slow & Dead Value =
+CALCULATE(
+    SUM(report[closing_retail_value]),
+    report[status] IN { "Slow moving", "No sales" }
+)
+
+% Slow & Dead Units =
+DIVIDE([Slow & Dead Units], [Closing Units], 0)
+
+% Slow & Dead Value =
+DIVIDE([Slow & Dead Value], [Closing Retail Value], 0)
+
+% Reorder of Active =
+DIVIDE([Reorder Items], [Active Items], 0)
+
+Stockout Sales Exposure =
+CALCULATE(
+    SUM(report[sales_dollars]),
+    report[status] = "Reorder",
+    report[closing] = 0
+)
+
+Class A Reorder Items =
+CALCULATE(
+    COUNTROWS(report),
+    report[status] = "Reorder",
+    report[abc_class] = "A"
+)
+
+// --- 4. Efficiency & Vendor KPIs ---
+Inventory Turnover =
+DIVIDE(
+    [Sold Units],
+    DIVIDE([Opening Units] + [Closing Units], 2),
+    0
+)
+
+Weighted Days of Stock =
+DIVIDE(
+    [Closing Units],
+    DIVIDE([Sold Units], 366),
+    BLANK()
+)
+
+Avg Item Lead Time (Days) =
+AVERAGE(report[avg_lead_time])
+
+Avg Vendor Lead Time (Days) =
+DIVIDE(
+    SUMX(vendor_summary, vendor_summary[avg_lead_time] * vendor_summary[line_items]),
+    SUM(vendor_summary[line_items]),
+    0
+)
+
+Vendor % Within 7 Days =
+DIVIDE(
+    SUMX(vendor_summary, vendor_summary[pct_within_7d] * vendor_summary[line_items]),
+    SUM(vendor_summary[line_items]),
+    0
+)
+
+// --- 5. Monthly Flow Measures ---
+Monthly Sold = SUM(monthly_trend[sold])
+Monthly Bought = SUM(monthly_trend[bought])
+Monthly Net Unit Flow = SUM(monthly_trend[net_unit_flow])
+Monthly Sales $ = SUM(monthly_trend[sales_dollars])
+Monthly Purchase $ = SUM(monthly_trend[purchase_dollars])
+
+// --- 6. Conditional Formatting & Dynamic UX ---
+Status Color Hex =
+SWITCH(
+    SELECTEDVALUE(report[status]),
+    "OK", "#10B981",
+    "Slow moving", "#F59E0B",
+    "Reorder", "#EF4444",
+    "No sales", "#6366F1",
+    "Inactive", "#94A3B8",
+    "#64748B"
+)
+
+ABC Color Hex =
+SWITCH(
+    SELECTEDVALUE(report[abc_class]),
+    "A", "#0F766E",
+    "B", "#0EA5E9",
+    "C", "#94A3B8",
+    "#CBD5E1"
+)
+
+Filter Context Subtitle =
+VAR SelStore =
+    IF(
+        ISFILTERED(report[Store]),
+        "Store: " & CONCATENATEX(VALUES(report[Store]), report[Store], ", ", report[Store], ASC),
+        "All 80 Stores"
+    )
+VAR SelCat =
+    IF(
+        ISFILTERED(report[category]),
+        " | Category: " & CONCATENATEX(VALUES(report[category]), report[category], ", "),
+        " | Spirits & Wine"
+    )
+VAR SelABC =
+    IF(
+        ISFILTERED(report[abc_class]),
+        " | ABC: " & CONCATENATEX(VALUES(report[abc_class]), report[abc_class], ", "),
+        ""
+    )
+RETURN
+    SelStore & SelCat & SelABC
+
+// Action Priority Score (higher = act sooner; balances revenue importance & stockout gap)
+Action Priority Score =
+VAR SalesAmt = SUM(report[sales_dollars])
+VAR GapUnits = SUM(report[reorder_qty])
+RETURN
+    IF(
+        SELECTEDVALUE(report[status]) = "Reorder",
+        SalesAmt + GapUnits * 10,
+        SUM(report[closing_retail_value])
+    )
